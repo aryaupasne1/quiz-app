@@ -1,9 +1,7 @@
 const mongoose = require('mongoose');
 
-const {Schema,model} = mongoose;
 
-
-const quizSchema= new Schema({
+const quizSchema= new mongoose.Schema({
     title:{
         type:String,
         required:true
@@ -16,6 +14,6 @@ const quizSchema= new Schema({
 },{timestmps:true})
 
 
-const Quiz = model("Quiz",quizSchema);
+const Quiz = mongoose.model("Quiz",quizSchema);
 
 module.exports=Quiz;
