@@ -1,5 +1,4 @@
 const mongoose=require('mongoose');
-const Quiz =require('../models/quiz.model');
 const {Schema,model} = mongoose;
 
 
@@ -10,7 +9,7 @@ const quesSchema=new Schema({
     },
     quiz:{
        type:Schema.Types.ObjectId,
-       ref:Quiz,
+       ref:"Quiz",
     },
     desc:String,
     options:[{

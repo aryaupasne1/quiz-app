@@ -11,7 +11,7 @@ const quizSchema= new mongoose.Schema({
        type:String,
        required:true
     }
-},{timestmps:true})
+},{timestamps:true})
 
 
 const Quiz = mongoose.model("Quiz",quizSchema);
