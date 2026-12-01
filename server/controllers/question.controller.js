@@ -4,7 +4,10 @@ const mongoose = require('mongoose');
 
 const getQuestionByQuizId=async(req,res)=>{
 try{
+
        const quizId= req.params.quizId;
+       const UserId = req.UserId;
+       console.log(userId);
        if(!mongoose.Types.ObjectId.isValid(quizId)){
          return res.status(400).json({success:false,error:"Invalid quizId"});
        }
@@ -24,6 +27,7 @@ try{
 
 const createQuestion=async(req,res)=>{
      try{
+        const userId=req.userId;
         const quizId= req.params.quizId;
         if(!mongoose.Types.ObjectId.isValid(quizId)){
           return res.status(400).json({success:false,error:"Invalid quizId"});

@@ -16,6 +16,8 @@ const getAllQUiz = async (req, res) => {
 const createQuiz = async (req, res) => {
     try {
         const { title, img, category } = req.body;
+        const userId=req.userId;
+    
         if (!title) {
             res.status(400).send({ success: false, error: "title is not provided" });
         }

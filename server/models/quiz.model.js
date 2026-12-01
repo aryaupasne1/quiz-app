@@ -6,6 +6,10 @@ const quizSchema= new mongoose.Schema({
         type:String,
         required:true
     },
+    createdBy:{
+       type:Schema.Types.ObjectId,
+       ref:"User"
+    },
     img:String ,
     category:{
        type:String,

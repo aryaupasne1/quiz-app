@@ -6,7 +6,7 @@ const {getAllQUiz,createQuiz,deleteQuiz,updateQuiz} =require('../controllers/qui
 
 routes.get("/all",getAllQUiz);
 
-routes.post("/",createQuiz);
+routes.post("/",requireAuth,createQuiz);
 
 routes.put("/:id",updateQuiz);
 

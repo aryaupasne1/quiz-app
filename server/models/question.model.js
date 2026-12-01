@@ -7,6 +7,7 @@ const quesSchema=new Schema({
        type:String,
        required:true,
     },
+    createdBy:{},
     quiz:{
        type:Schema.Types.ObjectId,
        ref:"Quiz",
@@ -21,7 +22,11 @@ const quesSchema=new Schema({
         type:Boolean,
         required:true,
        }
-    }]
+    }],
+    createdBy:{
+      type:Schema.Types.ObjectId,
+      ref:"User"
+    }
 })
 
 const Ques = model("Ques",quesSchema);

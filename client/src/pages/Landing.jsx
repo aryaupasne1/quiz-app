@@ -1,12 +1,17 @@
-import React from 'react'
+import  { useContext } from 'react'
 import { useState,useEffect } from 'react';
 import axios from 'axios';
 import '../css/quiz.css';
 import {useNavigate} from 'react-router';
+import  {AuthContext}  from '../context/AuthContext';
 
 const Landing = () => {
   const [quizzes,setQuizzes] =useState(null);
   const navigate=useNavigate();
+  
+  const {isLogedin}=useContext(AuthContext);
+
+  console.log(isLogedin);
 
   useEffect(()=>{
    const fetchQuiz=async()=>{

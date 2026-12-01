@@ -9,6 +9,7 @@ const userSchema = new mongoose.Schema({
    img:String,
    email:{
      type:String,
+     unique:true,
      required:true
    },
    password:{
