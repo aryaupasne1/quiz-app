@@ -1,8 +1,7 @@
 const express=require('express');
 const routes=express.Router();
-
 const {getAllQUiz,createQuiz,deleteQuiz,updateQuiz} =require('../controllers/quiz.controller');
-
+const {requireAuth} =require('../middleware/authMiddleware');
 
 routes.get("/all",getAllQUiz);
 
