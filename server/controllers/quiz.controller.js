@@ -1,4 +1,5 @@
 const Quiz = require('../models/quiz.model');
+const mongoose = require('mongoose');
 
 const getAllQUiz = async (req, res) => {
     try {
@@ -16,36 +17,42 @@ const getAllQUiz = async (req, res) => {
 const createQuiz = async (req, res) => {
     try {
         const { title, img, category } = req.body;
-        const userId=req.userId;
-    
+
         if (!title) {
-            res.status(400).send({ success: false, error: "title is not provided" });
+            return res.status(400).json({ success: false, error: "title is not provided" });
         }
         if (!category) {
-            res.status(400).send({ success: false, category: "Cateogory is not provided" });
+            return res.status(400).json({ success: false, error: "category is not provided" });
         }
-        const result = await Quiz.create(req.body);
+        const result = await Quiz.create({ title, img, category, createdBy: req.userId });
         res.status(201).json({ success: true, data: result });
     } catch (error) {
-        res.status(500).json({ success: true, message: "fail to create" });
+        console.log(error);
+        res.status(500).json({ success: false, error: "fail to create" });
     }
 }
 
 const updateQuiz = async (req, res) => {
     try {
-        const { title, category } = req.body;
+        const { title, img, category } = req.body;
         const id = req.params.id;
-        console.log(id, title);
-        const update = {};
-        if (title) {
-            update.title = title;
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({ success: false, error: "Invalid quiz id" });
         }
-        if (category) {
-            update.category = category;
+        const update = {};
+        if (title) update.title = title;
+        if (img) update.img = img;
+        if (category) update.category = category;
+
+        if (Object.keys(update).length === 0) {
+            return res.status(400).json({ success: false, error: "Nothing to update" });
         }
 
-        await Quiz.findByIdAndUpdate(id, update);
-        res.status(200).json({ success: true, message: "Quiz Updated Successfully" })
+        const quiz = await Quiz.findByIdAndUpdate(id, update, { new: true, runValidators: true });
+        if (!quiz) {
+            return res.status(404).json({ success: false, error: "Quiz not found" });
+        }
+        res.status(200).json({ success: true, data: quiz });
     } catch (error) {
         console.log(error);
         res.status(500).json({ success: false, message: "fail to update" });

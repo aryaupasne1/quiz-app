@@ -5,17 +5,21 @@ const JWT_SECRET = process.env.JWT_SECRET;
 
 const createUser = async (req, res) => {
     try {
-        const { name, email, password, role, img } = req.body;
-        //validation
+        const { name, email, password, img } = req.body;
+        if (!name || !email || !password) {
+            return res.status(400).json({ success: false, message: "name, email and password are required" });
+        }
 
-        // check if user already exist 
-        const existingUser = await User.find({ email: email });
+        // check if user already exist
+        const existingUser = await User.findOne({ email });
         if (existingUser) {
             return res.status(409).json({ success: false, message: "User already exist" })
         }
 
-        const user = await User.create(req.body);
-        res.status(201).json({ success: true, message: "User is create succesfully", data: user })
+        // role is deliberately not taken from the client; it falls back to the schema default
+        const user = await User.create({ name, email, password, img });
+        const { password: _, ...safeUser } = user.toObject();
+        res.status(201).json({ success: true, message: "User created successfully", data: safeUser })
     } catch (error) {
         return res.status(500).json({ success: false, message: "Internal Server Error" });
     }

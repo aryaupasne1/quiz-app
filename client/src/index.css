@@ -1,0 +1,15 @@
+
+/* loading / error states */
+.status {
+  padding: 12px 16px;
+  margin: 12px 0;
+}
+.status-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #b00020;
+  background: #fdecee;
+  border: 1px solid #f5c2c7;
+  border-radius: 6px;
+}

@@ -2,7 +2,7 @@ import React,{useState,createContext} from 'react';
 
 export const AuthContext=createContext();
 
-const AuthContext1 = ({children}) => {
+const AuthProvider = ({children}) => {
   const isLogin=localStorage.getItem("token")!=null?true:false;
    
    const [isLogedin,setIsLogdin]=useState(isLogin);
@@ -19,4 +19,4 @@ const AuthContext1 = ({children}) => {
   )
 }
 
-export default AuthContext1;
+export default AuthProvider;

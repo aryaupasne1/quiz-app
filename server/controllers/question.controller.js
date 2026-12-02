@@ -27,8 +27,8 @@ try{
 
 const createQuestion=async(req,res)=>{
      try{
-        const userId=req.userId;
         const quizId= req.params.quizId;
+        const { title, desc, options } = req.body;
         if(!mongoose.Types.ObjectId.isValid(quizId)){
           return res.status(400).json({success:false,error:"Invalid quizId"});
         }
@@ -36,7 +36,15 @@ const createQuestion=async(req,res)=>{
         if(!quizExists){
           return res.status(404).json({success:false,error:"Quiz not found"});
         }
-        const question=await Ques.create({...req.body,quiz:quizId});
+        const question=await Ques.create({
+          title,
+          desc,
+          options: Array.isArray(options)
+            ? options.map(({ title, isCorrect }) => ({ title, isCorrect }))
+            : [],
+          quiz: quizId,
+          createdBy: req.userId,
+        });
          res.status(201).json({success:true,data:question});
     }catch(error){
         console.log(error);
