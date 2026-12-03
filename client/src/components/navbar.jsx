@@ -15,7 +15,7 @@ const NAV_LINKS = [
 
 const Navbar = () => {
   const [active, setActive] = useState('home');
-  const {user,isLogedin}=useContext(AuthContext);
+  const {user,isLogedin,logout}=useContext(AuthContext);
   const navigate=useNavigate();
 
   
@@ -23,7 +23,7 @@ const Navbar = () => {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <a href="#home" className="navbar-brand" onClick={() => setActive('home')}>
+        <a href="/" className="navbar-brand" onClick={() => setActive('home')}>
           <span className="navbar-title">QuizNova</span>
         </a>
 
@@ -49,6 +49,9 @@ const Navbar = () => {
           </Link>}
           {isLogedin&&<div className="navbar-avatar">
             <span className="material-symbols-outlined">person</span>
+          </div>}
+          {isLogedin&&<div>
+            <span onClick={()=>logout()}>logout</span>
           </div>}
         </div>
       </div>

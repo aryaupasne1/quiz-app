@@ -31,8 +31,13 @@ const AuthProvider = ({ children }) => {
     setUser(payload);
   }
 
+  function logout(){
+    localStorage.removeItem("token");
+     window.location.reload();
+  }
+
   return (
-    <AuthContext.Provider value={{ isLogedin: isLogedin, handleLoginSucc: handleLoginSucc, user: user }}>
+    <AuthContext.Provider value={{ isLogedin: isLogedin, handleLoginSucc: handleLoginSucc, user: user,logout:logout }}>
       {children}
     </AuthContext.Provider>
   )
