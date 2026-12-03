@@ -6,7 +6,7 @@ const getQuestionByQuizId=async(req,res)=>{
 try{
 
        const quizId= req.params.quizId;
-       const UserId = req.UserId;
+       const userId = req.userId;
        console.log(userId);
        if(!mongoose.Types.ObjectId.isValid(quizId)){
          return res.status(400).json({success:false,error:"Invalid quizId"});

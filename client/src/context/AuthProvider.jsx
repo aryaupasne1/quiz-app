@@ -1,19 +1,38 @@
-import React,{useState,createContext} from 'react';
+import React, { useState, createContext } from 'react';
+import { jwtDecode } from "jwt-decode";
 
-export const AuthContext=createContext();
+export const AuthContext = createContext();
 
-const AuthProvider = ({children}) => {
-  const isLogin=localStorage.getItem("token")!=null?true:false;
-   
-   const [isLogedin,setIsLogdin]=useState(isLogin);
+// Read the token synchronously so auth state is correct on the very first render.
+// (Reading it in useEffect left isLogedin=false for one render, which made
+// ProtectRoute redirect to /login before the token was loaded.)
+function getInitialUser() {
+  const token = localStorage.getItem("token");
+  if (!token) return null;
+  try {
+    return jwtDecode(token);
+  } catch {
+    localStorage.removeItem("token");
+    return null;
+  }
+}
 
-  function handleLoginSucc(token){
-      localStorage.setItem("token",token);
-      setIsLogdin(true);
+const AuthProvider = ({ children }) => {
+
+  const initialUser = getInitialUser();
+  const [user, setUser] = useState(initialUser || {});
+  const [isLogedin, setIsLogdin] = useState(!!initialUser);
+
+
+  function handleLoginSucc(token) {
+    localStorage.setItem("token", token);
+    const payload = jwtDecode(token);
+    setIsLogdin(true);
+    setUser(payload);
   }
 
   return (
-    <AuthContext.Provider value={{isLogedin:isLogedin,handleLoginSucc:handleLoginSucc}}> 
+    <AuthContext.Provider value={{ isLogedin: isLogedin, handleLoginSucc: handleLoginSucc, user: user }}>
       {children}
     </AuthContext.Provider>
   )

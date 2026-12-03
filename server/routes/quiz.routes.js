@@ -1,14 +1,14 @@
 const express=require('express');
 const routes=express.Router();
 const {getAllQUiz,createQuiz,deleteQuiz,updateQuiz} =require('../controllers/quiz.controller');
-const {requireAuth} =require('../middleware/authMiddleware');
+const {requireAuth,requireAdmin} =require('../middleware/authMiddleware');
 
 routes.get("/all",getAllQUiz);
 
-routes.post("/",requireAuth,createQuiz);
+routes.post("/",requireAdmin,requireAuth,createQuiz);
 
-routes.put("/:id",updateQuiz);
+routes.put("/:id",requireAdmin,updateQuiz);
 
-routes.delete("/:id",deleteQuiz)
+routes.delete("/:id",requireAdmin,deleteQuiz)
 
 module.exports=routes;

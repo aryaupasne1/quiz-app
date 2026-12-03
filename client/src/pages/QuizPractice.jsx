@@ -10,12 +10,11 @@ const Practice = () => {
 
   const { quizId } = useParams();
 
-  const token =localStorage.getItem(token);
   useEffect(() => {
     async function fetchQuestion() {
       try {
         const result = await axios.get(`http://localhost:3000/question/${quizId}`,
-         { headers:{"Authorization":token}}
+         { headers:{"token":localStorage.getItem("token")}}
         );
         setQuestions(result?.data?.data);
       } catch (error) {
