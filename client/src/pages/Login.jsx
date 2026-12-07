@@ -1,8 +1,10 @@
 import React, { useState,useContext } from 'react';
 import axios from 'axios';
 import '../css/login.css';
+import '../css/registration.css';
 import {AuthContext} from '../context/AuthProvider';
 import { useNavigate, useLocation } from 'react-router';
+import { Link } from 'react-router';
 
 const Login = () => {
   const [credential, setCredential] = useState({});
@@ -57,7 +59,7 @@ const Login = () => {
         <button type="submit" className="login-btn" onClick={(e)=>handleLogin(e)}>Login</button>
 
         <p className="login-footer">
-          Don't have an account? <a href="#">Sign up</a>
+           Don't have an account? <Link to="/register">Sign up</Link>
         </p>
       </form>
     </div>

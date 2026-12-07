@@ -3,6 +3,7 @@ import Landing from './pages/Landing';
 import { Routes, Route, Outlet } from 'react-router';
 import QuizPractice from './pages/QuizPractice';
 import Login from './pages/Login';
+import Registration from './pages/registration';
 import AuthProvider, { AuthContext } from './context/AuthProvider';
 import { useContext } from 'react';
 import { Navigate, useLocation } from 'react-router';
@@ -27,6 +28,7 @@ function App() {
         <Route path="/" element={<MainLayout />} >
           <Route index element={<Landing />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Registration />} />
           <Route path="/practice/:quizId" element={<ProtectRoute role="user"/>}>
             <Route index element={<QuizPractice />} />
           </Route>

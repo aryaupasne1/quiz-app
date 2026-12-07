@@ -12,3 +12,6 @@ routes.put("/:id",requireAdmin,updateQuiz);
 routes.delete("/:id",requireAdmin,deleteQuiz)
 
 module.exports=routes;
+
+
+
